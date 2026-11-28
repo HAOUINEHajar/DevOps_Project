@@ -41,8 +41,17 @@ jobs:
       - name: Run unit tests
         run: npx ng test demo --watch=false --browsers=ChromeHeadless
 
-      - name: Build Angular
-        run: npm run build -- --base-href="/${{ github.event.repository.name }}/" --configuration production
+      - name: Build Docker image
+        run: docker build --build-arg BASE_HREF="/${{ github.event.repository.name }}/" -t angular-app .
+
+      - name: Create container
+        run: docker create --name temp angular-app
+
+      - name: Copy dist folder
+        run: |
+          mkdir -p dist/demo
+          docker cp temp:/usr/share/nginx/html ./dist/demo/browser
+          docker rm temp
 
       - name: Debug dist folder
         run: ls -la dist
@@ -71,7 +80,7 @@ jobs:
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" ${{ steps.deployment.outputs.page_url }})
           echo "HTTP STATUS: $STATUS"
-          if [ "$STATUS" != "999" ]; then
+          if [ "$STATUS" != "200" ]; then
             echo "Health check failed"
             exit 1
           fi
