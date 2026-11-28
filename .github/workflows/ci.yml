@@ -71,7 +71,7 @@ jobs:
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" ${{ steps.deployment.outputs.page_url }})
           echo "HTTP STATUS: $STATUS"
-          if [ "$STATUS" != "200" ]; then
+          if [ "$STATUS" != "999" ]; then
             echo "Health check failed"
             exit 1
           fi
