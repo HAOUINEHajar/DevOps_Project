@@ -31,7 +31,7 @@ jobs:
           mkdir -p src/environments
           echo "export const environment = {
             production: true,
-            supabaseUrl: '${{ demo\.github\workflows\ci.yml }}',
+            supabaseUrl: '${{ vars.VITE_SUPABASE_URL }}',
             supabaseAnonKey: '${{ vars.VITE_SUPABASE_ANON_KEY }}'
           };" > src/environments/environment.prod.ts
 
